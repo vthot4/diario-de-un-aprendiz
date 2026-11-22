@@ -1,0 +1,29 @@
+---
+import Plumilla from './Plumilla.astro';
+import { NAVEGACION, SITIO, ruta } from '../lib/sitio';
+
+const actual = Astro.url.pathname;
+---
+
+<header class="cabecera">
+  <div class="contenedor cabecera-fila">
+    <a class="marca" href={ruta('/')}>
+      <Plumilla />
+      <span>Diario de un <em>aprendiz</em></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        {
+          NAVEGACION.map(({ camino, texto }) => (
+            <li>
+              <a href={ruta(camino)} aria-current={actual.startsWith(ruta(camino)) ? 'page' : undefined}>
+                {texto}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href={ruta('/rss.xml')} title={`RSS de ${SITIO.titulo}`}>RSS</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

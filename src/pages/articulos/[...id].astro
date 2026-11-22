@@ -1,0 +1,81 @@
+---
+import 'katex/dist/katex.min.css';
+import '../../styles/articulo.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EtiquetaCategoria from '../../components/EtiquetaCategoria.astro';
+import { articulos, numeroEntrada, type Articulo } from '../../lib/articulos';
+import { fecha, fechaISO, ruta, slug } from '../../lib/sitio';
+
+export async function getStaticPaths() {
+  const lista = await articulos();
+  return lista.map((articulo, i) => ({
+    params: { id: articulo.id },
+    // La lista va de más reciente a más antiguo.
+    props: { articulo, anterior: lista[i + 1], siguiente: lista[i - 1] },
+  }));
+}
+
+interface Props {
+  articulo: Articulo;
+  anterior?: Articulo;
+  siguiente?: Articulo;
+}
+
+const { articulo, anterior, siguiente } = Astro.props;
+const { data } = articulo;
+const { Content } = await render(articulo);
+---
+
+<Base titulo={data.titulo} descripcion={data.resumen} articulo>
+  <article class="articulo">
+    <header class="articulo-cabecera">
+      <p class="antetitulo">
+        <EtiquetaCategoria categoria={data.categoria} />
+        <span>Entrada nº {numeroEntrada(articulo.numero)}</span>
+        {data.borrador && <span class="sello-borrador">borrador</span>}
+      </p>
+      <h1>{data.titulo}</h1>
+      <p class="articulo-resumen">{data.resumen}</p>
+      <p class="articulo-meta">
+        <time datetime={fechaISO(data.fecha)}>{fecha(data.fecha)}</time>
+        <span>{articulo.minutos} min de lectura</span>
+        {data.actualizado && <span>revisado el <time datetime={fechaISO(data.actualizado)}>{fecha(data.actualizado)}</time></span>}
+      </p>
+    </header>
+
+    {data.imagen && (
+      <figure class="articulo-imagen">
+        <img src={data.imagen.src.src} width={data.imagen.src.width} height={data.imagen.src.height} alt={data.imagen.alt} />
+      </figure>
+    )}
+
+    <div class="prosa">
+      <Content />
+    </div>
+
+    <footer class="articulo-pie">
+      {
+        data.etiquetas.length > 0 && (
+          <ul class="etiquetas" aria-label="Etiquetas">
+            {data.etiquetas.map((e) => (
+              <li><a href={ruta(`/etiquetas/${slug(e)}/`)}>#{e}</a></li>
+            ))}
+          </ul>
+        )
+      }
+      <nav class="vecinos" aria-label="Otras entradas">
+        {anterior ? (
+          <a class="vecino" href={ruta(`/articulos/${anterior.id}/`)}>
+            <span>← Anterior</span>{anterior.data.titulo}
+          </a>
+        ) : <span />}
+        {siguiente && (
+          <a class="vecino vecino-siguiente" href={ruta(`/articulos/${siguiente.id}/`)}>
+            <span>Siguiente →</span>{siguiente.data.titulo}
+          </a>
+        )}
+      </nav>
+    </footer>
+  </article>
+</Base>

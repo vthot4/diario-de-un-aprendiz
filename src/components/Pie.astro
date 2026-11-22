@@ -1,0 +1,15 @@
+---
+import { SITIO, ruta } from '../lib/sitio';
+---
+
+<footer class="pie">
+  <div class="contenedor pie-fila">
+    <p class="pie-lema"><em>Ancora imparo.</em> Aún aprendo.</p>
+    <ul>
+      <li><a href={ruta('/rss.xml')}>RSS</a></li>
+      <li><a href={SITIO.github}>GitHub</a></li>
+      <li><a href={SITIO.portfolio}>Otros proyectos</a></li>
+    </ul>
+    <p class="pie-firma">{SITIO.autor} · {new Date().getFullYear()}</p>
+  </div>
+</footer>

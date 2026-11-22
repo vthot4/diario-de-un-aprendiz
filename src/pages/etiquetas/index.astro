@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articulos, etiquetas } from '../../lib/articulos';
+import { ruta } from '../../lib/sitio';
+
+const lista = etiquetas(await articulos());
+---
+
+<Base titulo="Etiquetas" descripcion="Los temas que cruzan las entradas del diario.">
+  <section class="contenedor seccion">
+    <header class="cabecera-pagina">
+      <p class="antetitulo">{lista.length} etiquetas</p>
+      <h1>Etiquetas</h1>
+    </header>
+    <ul class="nube">
+      {
+        lista.map((e) => (
+          <li>
+            <a href={ruta(`/etiquetas/${e.slug}/`)}>#{e.nombre}</a> <span>{e.total}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

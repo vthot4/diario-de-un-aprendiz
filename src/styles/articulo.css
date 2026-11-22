@@ -1,0 +1,128 @@
+/* Artículo: columna de texto a la izquierda y, en pantallas anchas, un margen para las notas. */
+.articulo {
+  --texto: 40rem;
+  --hueco: 2.5rem;
+  --notas: 15rem;
+  width: min(var(--texto) + var(--hueco) + var(--notas), 100% - 2 * var(--margen));
+  margin-inline: auto;
+  padding-top: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.articulo-cabecera,
+.articulo-imagen,
+.prosa,
+.articulo-pie { max-width: var(--texto); }
+
+.articulo-cabecera { padding-bottom: 1.8rem; margin-bottom: 2.2rem; border-bottom: 1px solid var(--linea); }
+.articulo-cabecera h1 { font-size: clamp(2.1rem, 5.5vw, 3.1rem); letter-spacing: -0.025em; }
+.articulo-resumen { margin-top: 0.9rem; font-size: 1.25rem; font-style: italic; line-height: 1.45; color: var(--tinta-suave); }
+.articulo-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-top: 1.3rem; color: var(--tinta-suave); }
+.articulo-imagen { margin-bottom: 2rem; }
+
+/* ---------- Texto ---------- */
+
+.prosa { font-size: 1.125rem; line-height: 1.7; hyphens: auto; }
+.prosa > * + * { margin-top: 1.15em; }
+.prosa h2 { margin-top: 2.2em; font-size: 1.55rem; }
+.prosa h3 { margin-top: 1.8em; font-size: 1.25rem; }
+.prosa h2 + *, .prosa h3 + * { margin-top: 0.6em; }
+.prosa a { text-decoration-color: var(--rubrica); }
+.prosa strong { font-weight: 650; }
+.prosa ul, .prosa ol { padding-left: 1.4em; }
+.prosa ul { list-style: '–  '; }
+.prosa ol { list-style: decimal; }
+.prosa li + li { margin-top: 0.35em; }
+.prosa li::marker { color: var(--rubrica); }
+.prosa hr { border: 0; text-align: center; margin-block: 2.5em; }
+.prosa hr::after { content: '⁂'; color: var(--rubrica); font-size: 1.2rem; }
+
+.prosa blockquote { padding-left: 1.2em; border-left: 2px solid var(--rubrica); color: var(--tinta-suave); font-style: italic; }
+.prosa blockquote > * + * { margin-top: 0.8em; }
+
+.prosa img, .prosa figure { margin-inline: auto; }
+.prosa figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--tinta-suave); }
+
+.prosa table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.prosa th, .prosa td { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--linea); text-align: left; }
+.prosa th { font-family: var(--f-dato); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-suave); }
+
+/* ---------- Código ---------- */
+
+/* Sin ligaduras: en un texto que enseña código, `==` tiene que verse como dos signos. */
+.prosa code { font-family: var(--f-dato); font-size: 0.85em; font-variant-ligatures: none; }
+.prosa :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--papel-2); }
+.prosa pre {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  hyphens: none;
+}
+.prosa pre.astro-code { background-color: var(--papel-2) !important; }
+
+@media (prefers-color-scheme: dark) {
+  .prosa pre.astro-code,
+  .prosa pre.astro-code span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+  }
+}
+
+/* ---------- Matemáticas ---------- */
+
+.prosa .katex { font-size: 1.08em; }
+.prosa .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.2em; }
+
+/* ---------- Notas ---------- */
+
+.prosa sup { line-height: 0; }
+.prosa [data-footnote-ref] { padding-inline: 0.1em; color: var(--rubrica); font-family: var(--f-dato); font-size: 0.75em; font-weight: 600; text-decoration: none; }
+
+.nota-margen { display: none; }
+.nota-numero { margin-right: 0.4em; color: var(--rubrica); font-family: var(--f-dato); font-size: 0.8em; font-weight: 600; }
+.nota-parrafo { display: block; }
+.nota-parrafo + .nota-parrafo { margin-top: 0.4em; }
+
+.footnotes { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--linea); font-size: 0.95rem; color: var(--tinta-suave); }
+.footnotes h2 { font-family: var(--f-dato); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rubrica); }
+.footnotes ol { margin-top: 0.8rem; }
+.footnotes li::marker { font-family: var(--f-dato); font-size: 0.85em; }
+.footnotes [data-footnote-backref] { text-decoration: none; }
+
+@media (min-width: 64rem) {
+  .nota-margen {
+    display: block;
+    float: right;
+    clear: right;
+    width: var(--notas);
+    margin-right: calc(-1 * (var(--hueco) + var(--notas)));
+    margin-block: 0.3em 0.8em;
+    font-size: 0.82rem;
+    font-style: normal;
+    line-height: 1.5;
+    color: var(--tinta-suave);
+    hyphens: manual;
+  }
+  .footnotes li.en-margen { display: none; }
+  .footnotes:not(:has(li:not(.en-margen))) { display: none; }
+}
+
+/* ---------- Pie del artículo ---------- */
+
+.articulo-pie { margin-top: 3.5rem; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-family: var(--f-dato); font-size: 0.82rem; }
+.etiquetas a { color: var(--tinta-suave); text-decoration: none; }
+.etiquetas a:hover { color: var(--rubrica); text-decoration: underline; }
+
+.vecinos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--linea); }
+.vecino { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.vecino span { font-family: var(--f-dato); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-suave); }
+.vecino-siguiente { text-align: right; }
+
+@media print {
+  .nota-margen { display: none; }
+  .footnotes li.en-margen { display: list-item; }
+}

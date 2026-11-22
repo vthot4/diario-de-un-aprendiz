@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaArticulos from '../components/ListaArticulos.astro';
+import { articulos } from '../lib/articulos';
+
+const todos = await articulos();
+const porAnio = Map.groupBy(todos, (a) => a.data.fecha.getUTCFullYear());
+---
+
+<Base titulo="Archivo" descripcion="Todas las entradas del diario, por años.">
+  <section class="contenedor seccion">
+    <header class="cabecera-pagina">
+      <p class="antetitulo">{todos.length} entradas</p>
+      <h1>Archivo</h1>
+    </header>
+    {
+      [...porAnio].map(([anio, lista]) => (
+        <section class="anio">
+          <h2 class="titulo-seccion">{anio}</h2>
+          <ListaArticulos articulos={lista} conAnio={false} />
+        </section>
+      ))
+    }
+    {todos.length === 0 && <p class="vacio">Todavía no hay entradas.</p>}
+  </section>
+</Base>

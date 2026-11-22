@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaArticulos from '../../components/ListaArticulos.astro';
+import { articulos, etiquetas } from '../../lib/articulos';
+import { ruta, slug } from '../../lib/sitio';
+
+export async function getStaticPaths() {
+  const todos = await articulos();
+  return etiquetas(todos).map((e) => ({
+    params: { etiqueta: e.slug },
+    props: { nombre: e.nombre, lista: todos.filter((a) => a.data.etiquetas.some((t) => slug(t) === e.slug)) },
+  }));
+}
+
+const { nombre, lista } = Astro.props;
+---
+
+<Base titulo={`#${nombre}`} descripcion={`Entradas con la etiqueta ${nombre}.`}>
+  <section class="contenedor seccion">
+    <header class="cabecera-pagina">
+      <p class="antetitulo"><a href={ruta('/etiquetas/')}>Etiquetas</a> · {lista.length} entradas</p>
+      <h1>#{nombre}</h1>
+    </header>
+    <ListaArticulos articulos={lista} />
+  </section>
+</Base>

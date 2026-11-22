@@ -1,0 +1,29 @@
+---
+import '../styles/articulo.css';
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../lib/sitio';
+---
+
+<Base titulo="Acerca" descripcion="Quién escribe este diario y por qué.">
+  <article class="articulo">
+    <header class="articulo-cabecera">
+      <p class="antetitulo">Acerca</p>
+      <h1>Quién escribe</h1>
+    </header>
+    <div class="prosa">
+      <p>
+        Soy {SITIO.autor}. Me gano la vida con la infraestructura en la nube, y la curiosidad la gasto en
+        todo lo demás: física de partículas, computación cuántica, estadística, buceo, naturaleza
+        y alguna obsesión friki.
+      </p>
+      <p>
+        Este diario existe porque escribir algo es la mejor manera de descubrir que no lo entendía. Las
+        entradas son notas de estudio y reflexiones a medio hacer, no lecciones. Si encuentras un error,
+        es casi seguro que lo hay: <a href={`${SITIO.github}/diario-de-un-aprendiz/issues`}>avísame</a>.
+      </p>
+      <p>
+        Otros cuadernos míos: <a href={SITIO.portfolio}>vthot4.github.io</a>.
+      </p>
+    </div>
+  </article>
+</Base>

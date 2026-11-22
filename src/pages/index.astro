@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaArticulos from '../components/ListaArticulos.astro';
+import { articulos } from '../lib/articulos';
+import { CATEGORIAS, CLAVES_CATEGORIA, SITIO, ruta } from '../lib/sitio';
+
+const todos = await articulos();
+const recientes = todos.slice(0, 8);
+const total = (c: string) => todos.filter((a) => a.data.categoria === c).length;
+---
+
+<Base>
+  <section class="contenedor portada">
+    <p class="antetitulo">Cuaderno personal · {SITIO.autor}</p>
+    <h1>Diario de un <em>aprendiz</em></h1>
+    <p class="entradilla">
+      Apuntes de alguien que sigue aprendiendo. Aquí escribo sobre ciencia, informática, filosofía
+      y cualquier cosa que me haya tenido dándole vueltas más de la cuenta. No son lecciones: son notas
+      tomadas por el camino, con sus dudas y alguna que otra errata.
+    </p>
+    <blockquote class="epigrafe">
+      <p><em>Ancora imparo.</em></p>
+      <footer>Aún aprendo. Atribuido a Miguel Ángel, con casi noventa años.</footer>
+    </blockquote>
+  </section>
+
+  <nav class="contenedor cajones" aria-label="Categorías">
+    {
+      CLAVES_CATEGORIA.map((c) => (
+        <a class="cajon" data-categoria={c} href={ruta(`/categoria/${c}/`)}>
+          <span class="cajon-nombre">{CATEGORIAS[c].nombre}</span>
+          <span class="cajon-total">{total(c)}</span>
+          <span class="cajon-texto">{CATEGORIAS[c].descripcion}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <section class="contenedor seccion">
+    <h2 class="titulo-seccion">Últimas entradas</h2>
+    {recientes.length ? <ListaArticulos articulos={recientes} /> : <p class="vacio">Todavía no hay entradas.</p>}
+    {todos.length > recientes.length && <p class="mas"><a href={ruta('/archivo/')}>Todo el archivo →</a></p>}
+  </section>
+</Base>

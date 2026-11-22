@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../lib/sitio';
+---
+
+<Base titulo="Página no encontrada">
+  <section class="contenedor seccion">
+    <header class="cabecera-pagina">
+      <p class="antetitulo">Error 404</p>
+      <h1>Esta página no está en el diario</h1>
+      <p class="entradilla">Quizá la arranqué, o nunca llegué a escribirla. <a href={ruta('/archivo/')}>El archivo</a> tiene todo lo demás.</p>
+    </header>
+  </section>
+</Base>

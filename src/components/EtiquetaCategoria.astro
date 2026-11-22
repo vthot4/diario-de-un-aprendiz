@@ -1,0 +1,11 @@
+---
+import { CATEGORIAS, ruta, type Categoria } from '../lib/sitio';
+
+interface Props { categoria: Categoria; enlace?: boolean }
+const { categoria, enlace = true } = Astro.props;
+const Tag = enlace ? 'a' : 'span';
+---
+
+<Tag class="categoria" data-categoria={categoria} href={enlace ? ruta(`/categoria/${categoria}/`) : undefined}>
+  {CATEGORIAS[categoria].nombre}
+</Tag>

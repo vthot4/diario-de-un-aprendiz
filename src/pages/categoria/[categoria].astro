@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaArticulos from '../../components/ListaArticulos.astro';
+import { articulos } from '../../lib/articulos';
+import { CATEGORIAS, CLAVES_CATEGORIA, type Categoria } from '../../lib/sitio';
+
+export function getStaticPaths() {
+  return CLAVES_CATEGORIA.map((categoria) => ({ params: { categoria } }));
+}
+
+const categoria = Astro.params.categoria as Categoria;
+const { nombre, descripcion } = CATEGORIAS[categoria];
+const lista = (await articulos()).filter((a) => a.data.categoria === categoria);
+---
+
+<Base titulo={nombre} descripcion={descripcion}>
+  <section class="contenedor seccion" data-categoria={categoria}>
+    <header class="cabecera-pagina">
+      <p class="antetitulo">Categoría · {lista.length} entradas</p>
+      <h1 class="titulo-categoria">{nombre}</h1>
+      <p class="entradilla">{descripcion}</p>
+    </header>
+    {lista.length ? <ListaArticulos articulos={lista} /> : <p class="vacio">Todavía no hay nada en este cajón.</p>}
+  </section>
+</Base>

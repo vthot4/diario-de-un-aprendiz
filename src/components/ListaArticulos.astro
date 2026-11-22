@@ -1,0 +1,39 @@
+---
+import EtiquetaCategoria from './EtiquetaCategoria.astro';
+import { numeroEntrada, type Articulo } from '../lib/articulos';
+import { fechaCorta, fechaISO, ruta } from '../lib/sitio';
+
+interface Props {
+  articulos: Articulo[];
+  /** Muestra el año en la fecha (fuera del archivo, que ya agrupa por años). */
+  conAnio?: boolean;
+}
+const { articulos, conAnio = true } = Astro.props;
+---
+
+<ol class="lista-articulos">
+  {
+    articulos.map((a) => (
+      <li class="fila-articulo" data-categoria={a.data.categoria}>
+        <div class="fila-meta">
+          <span class="fila-numero">Nº {numeroEntrada(a.numero)}</span>
+          <time datetime={fechaISO(a.data.fecha)}>
+            {fechaCorta(a.data.fecha)}
+            {conAnio && ` ${a.data.fecha.getUTCFullYear()}`}
+          </time>
+        </div>
+        <div class="fila-cuerpo">
+          <h3>
+            <a href={ruta(`/articulos/${a.id}/`)}>{a.data.titulo}</a>
+            {a.data.borrador && <span class="sello-borrador">borrador</span>}
+          </h3>
+          <p>{a.data.resumen}</p>
+          <p class="fila-pie">
+            <EtiquetaCategoria categoria={a.data.categoria} />
+            <span>{a.minutos} min</span>
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
