@@ -1,12 +1,12 @@
 ---
 titulo: El barco de Teseo
-resumen: Si cambias todas las piezas de algo, ¿sigue siendo lo mismo? Un recorrido por los textos que llevan veinticinco siglos sin cerrar la pregunta, de Plutarco a Hume, y de un carro indio a un repositorio de git.
+resumen: Si cambiasemos todas las piezas de algo, ¿sigue siendo lo mismo? Un recorrido por los textos que llevan veinticinco siglos sin cerrar la pregunta, de Plutarco a Hume, y de un carro indio a un repositorio de git.
 fecha: 2026-11-22
 categoria: filosofia
 etiquetas: [identidad, metafísica, Hobbes, Locke, Hume]
 ---
 
-Hay preguntas que parecen de juguete hasta que intentas responderlas. Esta es una de ellas: si
+Hay preguntas que parecen simples hasta que intentas responderlas. Esta es una de ellas: si
 cambias, una a una, todas las piezas de algo, ¿sigue siendo lo mismo? Casi todo el mundo tiene una
 intuición rápida. El problema es que la intuición de cada uno es distinta, y que todas acaban
 chocando con algún caso que no encaja.
