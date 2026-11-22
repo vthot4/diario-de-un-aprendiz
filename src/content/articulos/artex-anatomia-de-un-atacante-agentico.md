@@ -24,6 +24,11 @@ Intelligence Group (GTIG) y Mandiant, SentinelOne, ThreatBook, Strand Intelligen
 una revisión estática del código del fork público[^fuentes]. No he ejecutado la herramienta contra
 nadie, y en esta entrada no hay recetas de ataque: hay arquitectura, comportamiento y defensa.
 
+**El paper completo** está aquí: [*ARTEX: Anatomy and Defensive Analysis of an LLM-Driven Multi-Agent
+Offensive Framework*](../../papers/artex.pdf) (PDF, 33 páginas, en inglés). Es un *preprint* v0.1 del
+22 de noviembre de 2026: algunas referencias todavía son cobertura de prensa pendiente de sustituir por
+los informes originales, y los experimentos de laboratorio están por hacer. Lo iré actualizando.
+
 ## De asistente a operador
 
 Para entender por qué ARTEX importa conviene ver de dónde viene. GTIG describe la evolución del uso
