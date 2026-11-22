@@ -76,6 +76,39 @@
 .prosa .katex { font-size: 1.08em; }
 .prosa .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.2em; }
 
+/* ---------- Diagramas ---------- */
+
+/* SVG en línea dentro del Markdown: los colores salen de las variables, así siguen al modo oscuro. */
+.prosa .diagrama { margin-block: 2.2em; overflow-x: auto; }
+.diagrama svg { width: 100%; min-width: 34rem; height: auto; }
+.diagrama figcaption { margin-top: 0.7rem; max-width: var(--texto); }
+.diagrama text { font-family: var(--f-dato); font-size: 10.5px; fill: var(--tinta); }
+.diagrama .t-titulo { font-family: var(--f-texto); font-size: 13px; font-weight: 600; }
+.diagrama .t-seccion { font-family: var(--f-texto); font-size: 13px; font-weight: 600; fill: var(--tinta-suave); }
+.diagrama .t-tenue { fill: var(--tinta-suave); }
+.diagrama .t-acento { fill: var(--rubrica); }
+.diagrama .t-medio { text-anchor: middle; }
+.diagrama .t-fin { text-anchor: end; }
+.diagrama .caja { fill: var(--papel); stroke: var(--tinta-suave); stroke-width: 1; }
+.diagrama .caja-fondo { fill: var(--papel-2); stroke: var(--linea); }
+.diagrama .caja-acento { fill: color-mix(in srgb, var(--rubrica) 9%, var(--papel)); stroke: var(--rubrica); stroke-width: 1.5; }
+.diagrama .linea { fill: none; stroke: var(--tinta-suave); stroke-width: 1.2; }
+.diagrama .linea-acento { fill: none; stroke: var(--rubrica); stroke-width: 1.4; }
+.diagrama .discontinua { stroke-dasharray: 4 3; }
+.diagrama .rejilla { fill: none; stroke: var(--linea); stroke-width: 1; }
+.diagrama .punta, .diagrama .relleno-tenue { fill: var(--tinta-suave); }
+.diagrama .punta-acento, .diagrama .relleno-acento { fill: var(--rubrica); }
+.diagrama .barra { fill: var(--tinta-suave); opacity: 0.55; }
+
+@media (min-width: 64rem) {
+  /* Figura ancha: ocupa también la columna de las notas. */
+  .prosa .ancho { width: calc(var(--texto) + var(--hueco) + var(--notas)); max-width: none; clear: right; }
+}
+
+@media (max-width: 40rem) {
+  .prosa table { display: block; overflow-x: auto; }
+}
+
 /* ---------- Notas ---------- */
 
 .prosa sup { line-height: 0; }

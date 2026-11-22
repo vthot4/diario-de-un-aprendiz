@@ -13,6 +13,9 @@ const minutosDeLectura = (cuerpo = '') => {
   const texto = cuerpo
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/\$\$[\s\S]*?\$\$/g, ' ')
+    // Los diagramas en SVG y el resto del HTML en línea no se leen como texto corrido.
+    .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
     .replace(/[#>*_`[\]()!-]/g, ' ');
   const palabras = texto.split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(palabras / PALABRAS_POR_MINUTO));
