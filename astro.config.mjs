@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -10,6 +11,7 @@ export default defineConfig({
   site: 'https://vthot4.github.io',
   base: '/diario-de-un-aprendiz',
   trailingSlash: 'always',
+  integrations: [sitemap({ filter: (pagina) => !pagina.endsWith('/buscar/') })],
   markdown: {
     // unified (remark/rehype) en vez de Sätteri, el procesador por defecto de Astro 7:
     // KaTeX y las notas al margen son plugins de rehype.

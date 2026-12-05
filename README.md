@@ -10,7 +10,7 @@ Hecho con [Astro](https://astro.build) y publicado en GitHub Pages.
 ```sh
 npm install
 npm run dev      # http://localhost:4321/diario-de-un-aprendiz/
-npm run build    # genera el sitio en dist/
+npm run build    # genera el sitio en dist/ y el índice del buscador (Pagefind)
 npm run check    # comprueba tipos y frontmatter
 ```
 
@@ -72,6 +72,16 @@ Una nota con listas o bloques de código se queda siempre al final
 ### Código
 
 Bloques con el lenguaje indicado (` ```python `). Se resaltan en el build, con tema claro u oscuro según el sistema.
+
+## Buscador, RSS y vistas previas
+
+- **Buscar** (`/buscar/`): índice de todo el texto de los artículos con [Pagefind](https://pagefind.app). Se crea en
+  `npm run build`; con `npm run dev` la página avisa de que no hay índice (usa `npm run build && npm run preview`).
+- **RSS** (`/rss.xml`): lleva el artículo completo. Los diagramas SVG se sustituyen por su título, las fórmulas van en
+  MathML y las notas al final (`src/lib/feed.ts`).
+- **Vistas previas al compartir**: cada artículo tiene una tarjeta 1200×630 generada en el build
+  (`src/pages/og/[id].png.ts`, con título, categoría y resumen). Si el frontmatter tiene `imagen`, se usa esa.
+- **Sitemap** (`/sitemap-index.xml`) y `robots.txt` se generan solos.
 
 ## Diseño
 

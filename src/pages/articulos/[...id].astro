@@ -25,10 +25,13 @@ interface Props {
 const { articulo, anterior, siguiente } = Astro.props;
 const { data } = articulo;
 const { Content } = await render(articulo);
+const imagen = data.imagen
+  ? { src: data.imagen.src.src, alt: data.imagen.alt }
+  : { src: ruta(`/og/${articulo.id}.png`), alt: data.titulo };
 ---
 
-<Base titulo={data.titulo} descripcion={data.resumen} articulo>
-  <article class="articulo">
+<Base titulo={data.titulo} descripcion={data.resumen} articulo imagen={imagen}>
+  <article class="articulo" data-pagefind-body>
     <header class="articulo-cabecera">
       <p class="antetitulo">
         <EtiquetaCategoria categoria={data.categoria} />
@@ -54,7 +57,7 @@ const { Content } = await render(articulo);
       <Content />
     </div>
 
-    <footer class="articulo-pie">
+    <footer class="articulo-pie" data-pagefind-ignore>
       {
         data.etiquetas.length > 0 && (
           <ul class="etiquetas" aria-label="Etiquetas">

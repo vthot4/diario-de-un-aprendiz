@@ -11,11 +11,19 @@ interface Props {
   titulo?: string;
   descripcion?: string;
   articulo?: boolean;
+  /** Imagen para las vistas previas al compartir: ruta con la base del sitio. Por defecto, la tarjeta general. */
+  imagen?: { src: string; alt: string };
 }
 
-const { titulo, descripcion = SITIO.descripcion, articulo = false } = Astro.props;
+const {
+  titulo,
+  descripcion = SITIO.descripcion,
+  articulo = false,
+  imagen = { src: ruta('/og/default.png'), alt: SITIO.titulo },
+} = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · ${SITIO.titulo}` : SITIO.titulo;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const urlImagen = new URL(imagen.src, Astro.site);
 ---
 
 <!doctype html>
@@ -29,6 +37,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonica} />
     <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={SITIO.titulo} href={ruta('/rss.xml')} />
+    <link rel="sitemap" href={ruta('/sitemap-index.xml')} />
     <meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content={articulo ? 'article' : 'website'} />
@@ -37,6 +46,9 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content={urlImagen} />
+    <meta property="og:image:alt" content={imagen.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>

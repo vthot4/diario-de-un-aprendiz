@@ -53,7 +53,8 @@ export default function notasAlMargen() {
         nota: {
           type: 'element',
           tagName: 'span',
-          properties: { className: ['nota-margen'], role: 'note' },
+          // La misma nota ya está en la lista final: el buscador no debe indexarla dos veces.
+          properties: { className: ['nota-margen'], role: 'note', dataPagefindIgnore: '' },
           children: [
             { type: 'element', tagName: 'span', properties: { className: ['nota-numero'] }, children: [{ type: 'text', value: numero }] },
             ...contenido,

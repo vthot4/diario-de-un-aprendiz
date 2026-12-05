@@ -32,6 +32,7 @@ export const CLAVES_CATEGORIA = Object.keys(CATEGORIAS) as [Categoria, ...Catego
 export const NAVEGACION = [
   { camino: '/archivo/', texto: 'Archivo' },
   { camino: '/etiquetas/', texto: 'Etiquetas' },
+  { camino: '/buscar/', texto: 'Buscar' },
   { camino: '/acerca/', texto: 'Acerca' },
 ];
 

@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../lib/sitio';
+---
+
+<Base titulo="Buscar" descripcion="Busca en el texto de todas las entradas del diario.">
+  <section class="contenedor seccion">
+    <header class="cabecera-pagina">
+      <p class="antetitulo">En todo el texto</p>
+      <h1>Buscar</h1>
+    </header>
+
+    <form class="buscador" role="search" data-pagefind={ruta('/pagefind/pagefind.js')} data-base={ruta('/')}>
+      <label class="buscador-etiqueta" for="consulta">Qué buscas</label>
+      <input id="consulta" name="q" type="search" autocomplete="off" autofocus />
+    </form>
+    <p class="buscador-estado" role="status" aria-live="polite"></p>
+    <ol class="buscador-resultados"></ol>
+    <noscript><p class="vacio">La búsqueda necesita JavaScript.</p></noscript>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.buscador')!;
+  const entrada = form.querySelector('input')!;
+  const estado = document.querySelector('.buscador-estado')!;
+  const lista = document.querySelector('.buscador-resultados')!;
+  const MAXIMO = 10;
+
+  // El índice lo genera `npm run build` (pagefind); con `npm run dev` no existe.
+  const cargar = (async () => {
+    try {
+      const pagefind = await import(/* @vite-ignore */ form.dataset.pagefind!);
+      await pagefind.options({ baseUrl: form.dataset.base });
+      await pagefind.init();
+      return pagefind;
+    } catch {
+      return null;
+    }
+  })();
+
+  async function buscar(texto: string) {
+    const consulta = texto.trim();
+    history.replaceState(null, '', consulta ? `?q=${encodeURIComponent(consulta)}` : location.pathname);
+    if (!consulta) {
+      estado.textContent = '';
+      lista.replaceChildren();
+      return;
+    }
+    const pagefind = await cargar;
+    if (!pagefind) {
+      estado.textContent = 'El índice de búsqueda solo existe en el sitio compilado (npm run build).';
+      return;
+    }
+    const busqueda = await pagefind.debouncedSearch(consulta);
+    if (!busqueda) return; // Una consulta posterior ha sustituido a esta.
+    const datos = await Promise.all(busqueda.results.slice(0, MAXIMO).map((r: { data(): Promise<any> }) => r.data()));
+    const total = busqueda.results.length;
+    estado.textContent = total
+      ? `${total} ${total === 1 ? 'entrada' : 'entradas'}${total > MAXIMO ? `, se muestran ${MAXIMO}` : ''}`
+      : `Nada con «${consulta}».`;
+    lista.replaceChildren(
+      ...datos.map((d) => {
+        const li = document.createElement('li');
+        li.className = 'buscador-resultado';
+        const h = document.createElement('h2');
+        const a = document.createElement('a');
+        a.href = d.url;
+        a.textContent = d.meta.title;
+        h.append(a);
+        const p = document.createElement('p');
+        p.innerHTML = d.excerpt; // HTML de Pagefind: texto escapado y <mark> en las coincidencias.
+        li.append(h, p);
+        return li;
+      }),
+    );
+  }
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+  entrada.addEventListener('input', () => buscar(entrada.value));
+  const inicial = new URLSearchParams(location.search).get('q');
+  if (inicial) {
+    entrada.value = inicial;
+    buscar(inicial);
+  }
+</script>
+
+<style is:global>
+  .buscador-etiqueta { display: block; margin-bottom: 0.4rem; font-family: var(--f-dato); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-suave); }
+  .buscador input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--linea);
+    border-bottom: 2px solid var(--rubrica);
+    border-radius: 3px 3px 0 0;
+    background: var(--papel-2);
+    color: var(--tinta);
+    font: inherit;
+    font-size: 1.2rem;
+  }
+  .buscador-estado { min-height: 1.6em; margin-top: 0.9rem; font-family: var(--f-dato); font-size: 0.8rem; color: var(--tinta-suave); }
+  .buscador-resultado { padding-block: 1.3rem; border-bottom: 1px solid var(--linea); }
+  .buscador-resultado h2 { font-size: 1.35rem; }
+  .buscador-resultado h2 a { text-decoration: none; }
+  .buscador-resultado h2 a:hover { text-decoration: underline; text-decoration-color: var(--rubrica); }
+  .buscador-resultado p { margin-top: 0.4rem; max-width: 62ch; color: var(--tinta-suave); }
+  .buscador-resultado mark { background: color-mix(in srgb, var(--rubrica) 22%, transparent); color: var(--tinta); border-radius: 2px; }
+</style>
