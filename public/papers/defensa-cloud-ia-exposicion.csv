@@ -1,0 +1,13 @@
+service,start_h,end_h,state
+A,0,4,exposed
+A,4,14,mitigated
+A,14,24,fixed
+B,0,10,exposed
+B,10,24,mitigated
+C,0,2,exposed
+C,2,8,fixed
+C,8,12,exposed
+C,12,24,fixed
+D,0,6,unknown
+D,6,9,exposed
+D,9,24,mitigated

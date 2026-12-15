@@ -1,0 +1,7 @@
+caso,escenario,ingesta_s,correlacion_s,decision_base_s,decision_breve_s,aplicacion_s,verificacion_s,limite_s
+A,Referencia,12,3,45,5,20,5,60
+B,Registro tardio,70,3,45,5,20,5,60
+C,Empate,12,3,45,5,35,5,60
+D,Ruta local,2,1,45,5,5,2,60
+E,Cierre temprano,12,3,45,5,20,5,8
+F,Sin confirmacion,12,3,45,5,20,,60
