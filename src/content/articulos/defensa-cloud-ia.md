@@ -16,7 +16,7 @@ La historia es ficticia. Me interesa porque para que ocurra no hace falta que fa
 
 Cuando escribí sobre [ARTEX](../artex-anatomia-de-un-atacante-agentico/) me quedé pensando en la velocidad a la que un agente puede tomar decisiones. Ahora me preocupa también la otra punta del problema. Si utilizamos IA para revisar más código y encontramos más defectos, **¿quién tiene tiempo para comprobar cuáles nos afectan, corregirlos y asegurarse de que la corrección sigue allí mañana?**
 
-- [Documento IEEE en español](../../papers/defensa-cloud-ia.pdf) · Operar la nube ante amenazas asistidas por IA.
+- [Documento IEEE en español](../../papers/defensa-cloud-ia.pdf) · Mantener los sistemas al día cuando la IA acelera el hallazgo y la explotación de vulnerabilidades.
 - [Full IEEE paper in English](../../papers/defensa-cloud-ia-en.pdf) · Cloud Operations Under AI-Assisted Threats.
 - [Presentación para una sesión de equipo](../../papers/defensa-cloud-ia-presentacion.pdf) · Incluye un simulacro de guardia.
 - Datos de los ejercicios: [exposición durante 24 horas](../../papers/defensa-cloud-ia-exposicion.csv) y [tiempo de reacción en segundos](../../papers/defensa-cloud-ia.csv).
@@ -35,11 +35,17 @@ Hay tres piezas de información que sí me parecen útiles para tomar decisiones
 
 [En octubre, Mozilla contaba](https://www.firefox.com/en-US/blog/defending-patch-gap/) que había distribuido más de siete veces las correcciones de seguridad del periodo comparable de 2025 y que había pasado a publicar versiones semanales. No puedo deducir de ahí que una IA encuentre cualquier fallo siete veces más deprisa. Sí puedo ver que el equipo que los corrige ha tenido que cambiar la forma de entregar el software.
 
-**La segunda es el volumen.** [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era) contó 5.045 vulnerabilidades divulgadas en enero de 2026 y 10.740 en agosto. En su seguimiento, la media mensual de vulnerabilidades distintas observadas en explotación pasó de 10,5 en 2025 a 18 entre enero y agosto de 2026. Las políticas de asignación de CVE y los lotes de avisos de algunos fabricantes también influyen en las cifras. No todo el aumento se puede atribuir a los modelos.
+**La segunda es el volumen.** Entre enero y noviembre de 2026, NVD publicó 107.066 CVE, según [el recuento que hizo Stingrai](https://www.stingrai.io/blog/cve-statistics-2026) sobre sus ficheros. En todo 2025 fueron 48.150. Enero cerró con 4.302 y noviembre con 17.226: unos 320 al día de media. El análisis no ha seguido el ritmo. Más de la mitad de los CVE del año seguía aplazada o pendiente de revisión en NVD, y el 86 % no tenía una puntuación CVSS de NVD. Recibimos más avisos que nunca y con menos datos por aviso.
+
+[Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era) contó 5.045 vulnerabilidades divulgadas en enero y 10.740 en agosto. En su seguimiento, la media mensual de vulnerabilidades distintas observadas en explotación pasó de 10,5 en 2025 a 18 entre enero y agosto de 2026. La proporción explotada sigue siendo pequeña, más o menos una de cada 431, y las políticas de asignación de CVE de algunos ecosistemas inflan la cuenta: solo las que mencionan el núcleo de Linux sumaron unas 5.000 en ocho meses. No todo el aumento se puede atribuir a los modelos.
+
+Hay un detalle del informe de GTIG que me parece más importante que el total. Su hipótesis es que a los atacantes les sale más a cuenta usar modelos para comparar versiones, leer parches y adaptar pruebas de concepto de fallos ya publicados que buscar fallos nuevos. Si es así, el parche que publica el fabricante el viernes también es la pista que le da al atacante.
 
 **La tercera es la que cambia la guardia.** En su [informe del tercer trimestre de 2026](https://www.rapid7.com/cdn/assets/blt20640bc72ef8a6ec/6acf7d9912c245747a5659e5/Q3_Threat_landscape_Report.pdf), Rapid7 sitúa en tres días la media entre divulgación y explotación en su seguimiento de vulnerabilidades con CVSS de 7 a 10. El 71 % de la explotación que siguieron ocurrió en los siete primeros días.
 
-Merece la pena leer la frase al revés. No dice que, de cada cien CVE que se publiquen mañana, se vayan a explotar 71 esta semana. Y una media de tres días tampoco quiere decir que el del viernes pueda esperar al lunes. Si mi única opción para cambiar producción es el segundo martes del mes, hay una parte del problema para la que he decidido de antemano que no voy a llegar.
+Con otra población, [VulnCheck observó](https://www.csoonline.com/article/4230247/ai-accelerates-n-day-attacks-as-flaw-disclosures-and-exploits-double.html) que la mediana entre la publicación y la explotación confirmada bajó de 120 días en 2025 a 80 en el primer semestre de 2026. Las dos cifras no se contradicen: una mira solo lo grave que se explotó pronto y la otra toda la explotación confirmada.
+
+Merece la pena leer la frase de Rapid7 al revés. No dice que, de cada cien CVE que se publiquen mañana, se vayan a explotar 71 esta semana. Y una media de tres días tampoco quiere decir que el del viernes pueda esperar al lunes. Si mi única opción para cambiar producción es el segundo martes del mes, hay una parte del problema para la que he decidido de antemano que no voy a llegar.
 
 ## El tiempo que sí podemos recuperar
 
@@ -61,6 +67,8 @@ Me interesa especialmente el tiempo entre el aviso utilizable y la protección v
 ## ¿Qué cambia aunque mañana desaparezcan ARTEX y Shannon?
 
 Un programa ya podía repetir una operación muchas veces antes de que existieran los modelos de lenguaje. Ahora se le puede encargar también que interprete una respuesta inesperada, reparta trabajo y decida cómo continuar. Esa facultad se puede usar tanto para revisar una aplicación propia como para abusar de una cuenta ajena. [Hay incidentes investigados con ARTEX](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks); [Keygraph describe Shannon](https://github.com/KeygraphHQ/shannon) como una herramienta de evaluación de aplicaciones que puede modificar su estado. No son el mismo tipo de evidencia.
+
+[Unit 42 siguió](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) entre julio y septiembre de 2026 más de diez campañas con agentes autónomos. En todas entraron por una *web shell* instalada en una aplicación web vulnerable. Lo que llama la atención en su descripción es que no había técnicas nuevas: eran las de un intruso competente, con herramientas de código abierto, pero ejecutando cientos de comandos en pocos minutos y probando otra escalada de privilegios en cuanto fallaba la anterior. Si eso es lo que viene, la parte del ataque que más ha cambiado es la que antes nos daba tiempo para reaccionar.
 
 Supongamos que en los registros no queda ninguna pista sobre qué programa tomó la decisión. ¿Qué defensas seguirían funcionando?
 
@@ -116,6 +124,8 @@ Al terminar el día no queda ninguna vía de las estudiadas abierta y, sin embar
 
 ### Dos maneras de cambiar producción
 
+Parchear más a menudo también es cambiar producción más a menudo, y cada cambio puede tumbar algo. En [la encuesta de PagerDuty](https://investor.pagerduty.com/news/news-details/2026/PagerDuty-Survey-IT-Decision-Makers-Identify-Rushed-Patches-Aging-Systems-and-AI-As-Spark-for-2026-Technology-Outages-Firestorm/default.aspx) publicada ayer, el 48 % de los responsables de TI consultados situó los parches urgentes entre las dos causas principales de las caídas de finales de noviembre. Son cien personas en Estados Unidos y la encuesta la paga una empresa que vende gestión de incidentes, así que no la tomaría como una medida. Pero encaja con [el informe de PDQ](https://www.pdq.com/blog/state-of-system-administration-2026/) sobre más de mil administradores de sistemas: aplicar parches a tiempo es la tarea diaria que más tiempo les consume y la mitad dice ir siempre por detrás.
+
 Mantendría una vía ordinaria frecuente y otra urgente ensayada. En la segunda estaría decidido de antemano qué puede hacer la guardia, sobre qué recursos, con qué pruebas y cuándo parar. En ambas desplegaría primero en una muestra representativa. Si al actualizar el sistema de cobros aparece un cargo duplicado, paramos aunque todos los indicadores HTTP estén en verde.
 
 También ensayaría el camino de vuelta. Si deshacer el cambio devuelve una versión vulnerable, necesito una alternativa: restringir la función afectada mientras recupero servicio, por ejemplo. Y si acabo de cambiar datos de manera irreversible, «volver a desplegar la imagen anterior» puede no ser un plan de recuperación.
@@ -127,6 +137,8 @@ Antes de cerrar haría arrancar una réplica nueva y probaría la región de res
 Imaginemos que entran 120 avisos a la semana. Después de agrupar duplicados, comprobar versiones y descartar lo que no aplica, quedan 18 cambios. A dos horas de ingeniería por cambio hacen falta 36 horas. Si entre todos hemos reservado 24, **la cola crece seis cambios cada semana**. Incluso con un asistente que nos redacte gratis e instantáneamente los 120 informes.
 
 Ahí hay una decisión de dirección. Se puede reservar más capacidad, invertir en una imagen común que reduzca el número de cambios o dejar de mantener versiones que nadie necesita. Encargarle al de guardia que «esté más atento» no hace aparecer las doce horas.
+
+Con NVD publicando más de 4.000 CVE por semana en otoño, los 120 avisos del ejemplo dependen sobre todo de cuántos componentes y versiones distintos tengamos en producción. Esa es la cifra que sí podemos bajar.
 
 | Función | Qué necesito que decida |
 | --- | --- |
