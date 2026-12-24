@@ -22,7 +22,11 @@ De eso trata **Autonomic Security Operations (ASO)**, el método de Google para 
 - **La retroalimentación es la parte difícil.** También es la que ningún producto trae hecha.
 - **La IA acelera el bucle, pero no lo crea.** Si nadie sabe de quién es un servidor, un agente tampoco.
 
-Escribo a partir de mis apuntes del curso, contrastados con las publicaciones originales de Google. Los esquemas son míos.
+Material para descargar:
+
+- [Documento IEEE en español](../../papers/autonomic-security-operations.pdf) · [Full IEEE paper in English](../../papers/autonomic-security-operations-en.pdf): añade un modelo de capacidad, el coste de mantener la automatización y el efecto de los cupos de los agentes.
+
+Escribo a partir de mis apuntes del curso, contrastados con las publicaciones originales de Google. Los esquemas son míos. El documento es un borrador sin revisión por pares.
 
 ## El curso, en un esquema
 
